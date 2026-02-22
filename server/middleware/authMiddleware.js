@@ -13,7 +13,6 @@ const protect  = async(req, res, next)=>{
       req.user = await User.findById(decoded.id).select("-password");
 
       next();
-      console.log("AUTH USER:", req.user);
     }catch(error)
     {
       return res.status(401).json({message: "Not authorized, token failed"});

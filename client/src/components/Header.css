@@ -1,0 +1,125 @@
+
+
+.header {
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerTitle {
+  margin: 0;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerUser {
+  color: #374151;
+  font-weight: 500;
+}
+
+
+.btn {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #f9fafb;
+}
+
+.btnDanger {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.btnDanger:hover {
+  background: #fee2e2;
+}
+
+
+@media (max-width: 640px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .headerUser {
+    font-size: 0.9rem;
+  }
+}
+.navLinks {
+  display: flex;
+  gap: 16px;
+  margin-left: 18px;
+}
+
+.navLink {
+  text-decoration: none;
+  color: #374151;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.navLink:hover {
+  background: #f3f4f6;
+}
+
+
+.navLink.active {
+  background: #111827;
+  color: #ffffff;
+}
+.header {
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+}
+
+
+.navLinks {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+

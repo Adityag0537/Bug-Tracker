@@ -1,13 +1,13 @@
 const mongoose = require("mongoose");
 
-// define schema HERE
+
 const userSchema = new mongoose.Schema({
   name: String,
   email: String,
   password: String,
 });
 
-// define model HERE
+
 const User = mongoose.model("UserTest", userSchema);
 
 const testRegister = async (req, res) => {

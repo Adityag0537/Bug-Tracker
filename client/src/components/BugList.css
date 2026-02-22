@@ -1,0 +1,36 @@
+.buglist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bugrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+}
+
+.bugrow-title {
+  font-weight: 800;
+  color: #111827;
+  font-size: 14px;
+}
+
+.bugrow-meta {
+  margin-top: 6px;
+  color: #6b7280;
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.buglist-empty {
+  margin: 0;
+  color: #6b7280;
+}

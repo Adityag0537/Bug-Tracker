@@ -1,0 +1,398 @@
+.bcCard {
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.bcCard:hover {
+  border-color: #e2e2e2;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+.bcTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.bcMain {
+  min-width: 0;
+}
+
+.bcTitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.bcMetaLine {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bcDesc {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+  word-break: break-word;
+}
+
+.bcDescMuted {
+  color: #9ca3af;
+}
+
+.bcActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.bcPill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(17,24,39,0.03);
+  color: #111827;
+}
+
+.toneGreen {
+  background: rgba(34,197,94,0.10);
+  border-color: rgba(34,197,94,0.22);
+  color: #166534;
+}
+
+.toneAmber {
+  background: rgba(245,158,11,0.12);
+  border-color: rgba(245,158,11,0.22);
+  color: #92400e;
+}
+
+.toneRed {
+  background: rgba(239,68,68,0.10);
+  border-color: rgba(239,68,68,0.22);
+  color: #991b1b;
+}
+
+.toneBlue {
+  background: rgba(59,130,246,0.10);
+  border-color: rgba(59,130,246,0.22);
+  color: #1d4ed8;
+}
+
+.bcMuted {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bcMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.bcDot {
+  color: #9ca3af;
+}
+
+
+.bcPeople {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bcPeopleItem {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bcLabel {
+  font-size: 11px;
+  font-weight: 800;
+  color: #6b7280;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.bcValue {
+  font-size: 13px;
+  font-weight: 650;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bcAdmin {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  background: #fafafa;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bcField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bcFieldLabel {
+  font-size: 12px;
+  font-weight: 800;
+  color: #374151;
+}
+
+.bcSelect {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0 10px;
+  background: #fff;
+  color: #111827;
+  font-size: 13px;
+  outline: none;
+}
+
+.bcSelect:focus {
+  border-color: rgba(99,102,241,0.55);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.bcComposer {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.bcInput {
+  flex: 1;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0 10px;
+  background: #fff;
+  font-size: 13px;
+  color: #111827;
+  outline: none;
+}
+
+.bcInput:focus {
+  border-color: rgba(99,102,241,0.55);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.bcComments {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.bcCommentsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.bcCommentsTitle {
+  font-size: 12px;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.bcCount {
+  font-size: 12px;
+  font-weight: 800;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.bcThread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bcComment {
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.bcCommentTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.bcCommentAuthor {
+  font-size: 12px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.bcCommentBody {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+  word-break: break-word;
+}
+
+.bcEmpty {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.bcBtn {
+  height: 34px;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease;
+  user-select: none;
+}
+
+.bcBtnPrimary {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+  box-shadow: 0 6px 14px rgba(17,24,39,0.14);
+}
+
+.bcBtnPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(17,24,39,0.22);
+}
+
+.bcBtnDanger {
+  background: #fff;
+  color: #b91c1c;
+  border-color: rgba(239,68,68,0.35);
+}
+
+.bcBtnDanger:hover {
+  background: rgba(239,68,68,0.06);
+  transform: translateY(-1px);
+}
+
+
+@media (max-width: 760px) {
+  .bcPeople {
+    grid-template-columns: 1fr;
+  }
+  .bcAdmin {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .bcTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bcActions {
+    justify-content: flex-start;
+  }
+  .bcComposer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bcBtn {
+    width: 100%;
+  }
+}
+.bcCommentsBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+  background: #f3f4f6;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.bcCard {
+  position: relative;
+  transition:
+    transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 160ms ease;
+  will-change: transform, box-shadow;
+}
+
+
+.bcCard:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  border-color: #e5e7eb;
+}
+
+.bcCard:active {
+  transform: translateY(-1px) scale(0.995);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+
+.bcCard:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.bcCard * {
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+
+.bcCard::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.bcCard:hover::before {
+  opacity: 1;
+}

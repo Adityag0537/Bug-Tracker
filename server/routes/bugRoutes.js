@@ -10,4 +10,4 @@ router.patch("/:id/status", protect, updateBugStatus);
 router.delete("/:id", protect, deleteBug);
 router.post("/:id/comments", protect, addComment);
 router.post("/:id/assign", protect, adminOnly, assignBug);
-module.exports = router;
+module.exports = router;  
