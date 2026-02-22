@@ -55,23 +55,26 @@ const Dashboard = () => {
     return map;
   }, [stats]);
 
-  const recentBugs = stats?.recentBugs || [];
+  // ✅ FIX: memoize recentBugs so it stays stable between renders unless stats changes
+  const recentBugs = useMemo(() => {
+    return Array.isArray(stats?.recentBugs) ? stats.recentBugs : [];
+  }, [stats]);
+
   const myId = user?.id || user?._id;
 
-  const myAssigned = useMemo(
-    () => recentBugs.filter((b) => b.assignedTo?._id === myId),
-    [recentBugs, myId]
-  );
+  const myAssigned = useMemo(() => {
+    if (!myId) return [];
+    return recentBugs.filter((b) => b?.assignedTo?._id === myId);
+  }, [recentBugs, myId]);
 
-  const myCreated = useMemo(
-    () => recentBugs.filter((b) => b.createdBy?._id === myId),
-    [recentBugs, myId]
-  );
+  const myCreated = useMemo(() => {
+    if (!myId) return [];
+    return recentBugs.filter((b) => b?.createdBy?._id === myId);
+  }, [recentBugs, myId]);
 
-  const unassigned = useMemo(
-    () => recentBugs.filter((b) => !b.assignedTo),
-    [recentBugs]
-  );
+  const unassigned = useMemo(() => {
+    return recentBugs.filter((b) => !b?.assignedTo);
+  }, [recentBugs]);
 
   const tabConfig = useMemo(() => {
     const base = [
@@ -79,6 +82,7 @@ const Dashboard = () => {
       { key: "assigned", label: "Assigned to me", data: myAssigned, empty: "Nothing assigned to you" },
       { key: "created", label: "Created by me", data: myCreated, empty: "You haven't created any recent bugs" },
     ];
+
     if (isAdmin) {
       base.push({
         key: "unassigned",
