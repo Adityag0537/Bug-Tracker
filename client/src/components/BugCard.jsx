@@ -50,15 +50,11 @@ const BugCard = ({
   const priorityLabel = prettyPriority(bug.priority);
 
   const assignedTo = bug.assignedTo
-    ? `${bug.assignedTo.name}${
-        bug.assignedTo.email ? ` (${bug.assignedTo.email})` : ""
-      }`
+    ? `${bug.assignedTo.name}${bug.assignedTo.email ? ` (${bug.assignedTo.email})` : ""}`
     : "Unassigned";
 
   const createdBy = bug.createdBy
-    ? `${bug.createdBy.name}${
-        bug.createdBy.email ? ` (${bug.createdBy.email})` : ""
-      }`
+    ? `${bug.createdBy.name}${bug.createdBy.email ? ` (${bug.createdBy.email})` : ""}`
     : "";
 
   const createdAt = fmtTime(bug.createdAt);
@@ -68,32 +64,22 @@ const BugCard = ({
       className="bcCard"
       role="button"
       tabIndex={0}
-      onClick={onOpenDetails}
+      onClick={() => onOpenDetails?.()}
       onKeyDown={(e) => {
         if (e.key === "Enter") onOpenDetails?.();
       }}
     >
-      
       <div className="bcTop">
         <div className="bcMain">
           <h4 className="bcTitle" title={bug.title}>
             {bug.title || "Untitled bug"}
           </h4>
 
-          
           <div className="bcMetaLine">
-            <span className={`bcPill ${statusTone(bug.status)}`}>
-              {statusLabel}
-            </span>
+            <span className={`bcPill ${statusTone(bug.status)}`}>{statusLabel}</span>
+            <span className={`bcPill ${priorityTone(bug.priority)}`}>{priorityLabel}</span>
 
-            <span className={`bcPill ${priorityTone(bug.priority)}`}>
-              {priorityLabel}
-            </span>
-
-            
-            <span className="bcCommentsBadge">
-              💬 {bug.comments?.length || 0}
-            </span>
+            <span className="bcCommentsBadge">💬 {bug.comments?.length || 0}</span>
 
             {bug._id ? (
               <span className="bcMuted bcMono" title={bug._id}>
@@ -102,28 +88,22 @@ const BugCard = ({
             ) : null}
 
             {createdAt ? <span className="bcDot">•</span> : null}
-            {createdAt ? (
-              <span className="bcMuted">{createdAt}</span>
-            ) : null}
+            {createdAt ? <span className="bcMuted">{createdAt}</span> : null}
           </div>
 
-          
           {bug.description ? (
             <p className="bcDesc">{bug.description}</p>
           ) : (
-            <p className="bcDesc bcDescMuted">
-              No description provided.
-            </p>
+            <p className="bcDesc bcDescMuted">No description provided.</p>
           )}
         </div>
 
-        
         <div className="bcActions">
           <button
             className="bcBtn bcBtnDanger"
             onClick={(e) => {
               e.stopPropagation();
-              onDelete();
+              onDelete?.();
             }}
             title="Delete"
           >
@@ -132,7 +112,6 @@ const BugCard = ({
         </div>
       </div>
 
-      
       <div className="bcPeople" onClick={(e) => e.stopPropagation()}>
         <div className="bcPeopleItem">
           <span className="bcLabel">Assigned</span>
@@ -151,15 +130,14 @@ const BugCard = ({
         ) : null}
       </div>
 
-      
       {isAdmin ? (
         <div className="bcAdmin" onClick={(e) => e.stopPropagation()}>
           <div className="bcField">
             <label className="bcFieldLabel">Status</label>
             <select
               className="bcSelect"
-              value={bug.status}
-              onChange={(e) => onStatusChange(e.target.value)}
+              value={bug.status || "open"}
+              onChange={(e) => onStatusChange?.(e.target.value)}
             >
               <option value="open">Open</option>
               <option value="in-progress">In Progress</option>
@@ -172,10 +150,10 @@ const BugCard = ({
             <select
               className="bcSelect"
               value={bug.assignedTo?._id || ""}
-              onChange={(e) => onAssign(e.target.value)}
+              onChange={(e) => onAssign?.(e.target.value)}
             >
               <option value="">Unassigned</option>
-              {users.map((u) => (
+              {(users || []).map((u) => (
                 <option key={u._id} value={u._id}>
                   {u.name} ({u.email})
                 </option>
@@ -185,19 +163,24 @@ const BugCard = ({
         </div>
       ) : null}
 
-      
       <div className="bcComposer" onClick={(e) => e.stopPropagation()}>
         <input
           className="bcInput"
           type="text"
           placeholder="Add a quick comment…"
-          value={commentValue}
-          onChange={(e) => onCommentChange(e.target.value)}
+          value={commentValue || ""}
+          onChange={(e) => onCommentChange?.(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter") onAddComment();
+            if (e.key === "Enter") onAddComment?.();
           }}
         />
-        <button className="bcBtn bcBtnPrimary" onClick={onAddComment}>
+        <button
+          className="bcBtn bcBtnPrimary"
+          onClick={(e) => {
+            e.stopPropagation();
+            onAddComment?.();
+          }}
+        >
           Add
         </button>
       </div>

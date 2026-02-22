@@ -4,6 +4,7 @@ import AddBugModal from "../components/AddBugModal";
 import BugsFilterBar from "../components/BugsFilterBar";
 import BugCard from "../components/BugCard";
 import BugsPagination from "../components/BugsPagination";
+import BugDetailsDrawer from "../components/BugDetailsDrawer";
 import { AuthContext } from "../context/AuthContext";
 import "./BugsPage.css";
 
@@ -37,7 +38,8 @@ const BugsPage = () => {
   const [users, setUsers] = useState([]);
   const [commentText, setCommentText] = useState({});
 
-  // ✅ useCallback so eslint hook deps is satisfied
+  const [selectedBug, setSelectedBug] = useState(null);
+
   const fetchBugs = useCallback(async () => {
     setLoading(true);
     try {
@@ -61,7 +63,6 @@ const BugsPage = () => {
     }
   }, []);
 
-  // debounce search
   useEffect(() => {
     const t = setTimeout(() => {
       setDebouncedSearch(search);
@@ -70,7 +71,6 @@ const BugsPage = () => {
     return () => clearTimeout(t);
   }, [search]);
 
-  // ✅ now depends on fetchBugs safely
   useEffect(() => {
     fetchBugs();
   }, [fetchBugs]);
@@ -95,6 +95,7 @@ const BugsPage = () => {
     if (!window.confirm("Are you sure you want to delete this bug?")) return;
     try {
       await deleteBug(id);
+      if (selectedBug?._id === id) setSelectedBug(null);
       fetchBugs();
     } catch (err) {
       console.error(err);
@@ -106,6 +107,9 @@ const BugsPage = () => {
     try {
       await updateBugStatus(bugId, newStatus);
       fetchBugs();
+      if (selectedBug?._id === bugId) {
+        setSelectedBug((prev) => (prev ? { ...prev, status: newStatus } : prev));
+      }
     } catch (err) {
       console.error(err);
       alert(err?.response?.data?.message || "Status update failed");
@@ -116,6 +120,12 @@ const BugsPage = () => {
     try {
       await assignBug(bugId, userId);
       fetchBugs();
+      if (selectedBug?._id === bugId) {
+        const u = users.find((x) => x._id === userId) || null;
+        setSelectedBug((prev) =>
+          prev ? { ...prev, assignedTo: u ? { _id: u._id, name: u.name, email: u.email } : null } : prev
+        );
+      }
     } catch (err) {
       console.error(err);
       alert(err?.response?.data?.message || "Assign failed");
@@ -141,6 +151,8 @@ const BugsPage = () => {
     return `Logged in as ${user.name}${isAdmin ? " (Admin)" : ""}`;
   }, [user?.name, isAdmin]);
 
+  const selectedId = selectedBug?._id;
+
   return (
     <>
       <Header />
@@ -153,19 +165,12 @@ const BugsPage = () => {
           </div>
 
           <div className="bpHeaderRight">
-            <button
-              className="bpBtn bpBtnSecondary"
-              onClick={fetchBugs}
-              disabled={loading}
-            >
+            <button className="bpBtn bpBtnSecondary" onClick={fetchBugs} disabled={loading}>
               <span className={`bpIcon ${loading ? "bpSpin" : ""}`}>⟳</span>
               {loading ? "Refreshing…" : "Refresh"}
             </button>
 
-            <button
-              className="bpBtn bpBtnPrimary"
-              onClick={() => setShowAddModal(true)}
-            >
+            <button className="bpBtn bpBtnPrimary" onClick={() => setShowAddModal(true)}>
               <span className="bpIcon">＋</span>
               Add Bug
             </button>
@@ -192,13 +197,8 @@ const BugsPage = () => {
         ) : bugs.length === 0 ? (
           <div className="bpState">
             <div className="bpStateTitle">No bugs found</div>
-            <div className="bpStateSub">
-              Try changing filters or add a new bug.
-            </div>
-            <button
-              className="bpBtn bpBtnPrimary"
-              onClick={() => setShowAddModal(true)}
-            >
+            <div className="bpStateSub">Try changing filters or add a new bug.</div>
+            <button className="bpBtn bpBtnPrimary" onClick={() => setShowAddModal(true)}>
               <span className="bpIcon">＋</span>
               Add Bug
             </button>
@@ -212,15 +212,12 @@ const BugsPage = () => {
                 isAdmin={isAdmin}
                 users={users}
                 onDelete={() => handleDelete(bug._id)}
-                onStatusChange={(newStatus) =>
-                  handleStatusChange(bug._id, newStatus)
-                }
+                onStatusChange={(newStatus) => handleStatusChange(bug._id, newStatus)}
                 onAssign={(userId) => handleAssign(bug._id, userId)}
                 commentValue={commentText[bug._id] || ""}
-                onCommentChange={(val) =>
-                  setCommentText((prev) => ({ ...prev, [bug._id]: val }))
-                }
+                onCommentChange={(val) => setCommentText((prev) => ({ ...prev, [bug._id]: val }))}
                 onAddComment={() => handleAddComment(bug._id)}
+                onOpenDetails={() => setSelectedBug(bug)}
               />
             ))}
           </div>
@@ -235,6 +232,22 @@ const BugsPage = () => {
           />
         </div>
       </div>
+
+      <BugDetailsDrawer
+        open={!!selectedBug}
+        bug={selectedBug}
+        isAdmin={isAdmin}
+        users={users}
+        onClose={() => setSelectedBug(null)}
+        onDelete={() => (selectedId ? handleDelete(selectedId) : null)}
+        onStatusChange={(v) => (selectedId ? handleStatusChange(selectedId, v) : null)}
+        onAssign={(uid) => (selectedId ? handleAssign(selectedId, uid) : null)}
+        commentValue={selectedId ? commentText[selectedId] || "" : ""}
+        onCommentChange={(val) =>
+          selectedId ? setCommentText((prev) => ({ ...prev, [selectedId]: val })) : null
+        }
+        onAddComment={() => (selectedId ? handleAddComment(selectedId) : null)}
+      />
 
       <AddBugModal
         open={showAddModal}

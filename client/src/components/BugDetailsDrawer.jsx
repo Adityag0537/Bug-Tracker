@@ -35,20 +35,42 @@ const BugDetailsDrawer = ({
 }) => {
   if (!open) return null;
 
+  const safeUsers = Array.isArray(users) ? users : [];
+
   return (
-    <div className="bdOverlay" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="bdOverlay"
+      onClick={() => onClose?.()}
+      role="dialog"
+      aria-modal="true"
+    >
       <div className="bdDrawer" onClick={(e) => e.stopPropagation()}>
         <div className="bdHeader">
           <div>
             <div className="bdTitle">{bug?.title || "Bug Details"}</div>
             <div className="bdSub">
-              <span className={`bdChip bdStatus bdStatus--${(bug?.status || "open").toLowerCase()}`}>
-  {prettyStatus(bug?.status)}
-</span>
+              <span
+                className={`bdChip bdStatus bdStatus--${String(
+                  bug?.status || "open"
+                )
+                  .toLowerCase()
+                  .replace(/\s+/g, "-")
+                  .replace(/_/g, "-")}`}
+              >
+                {prettyStatus(bug?.status)}
+              </span>
 
-<span className={`bdChip bdPriority bdPriority--${(bug?.priority || "").toLowerCase()}`}>
-  {prettyPriority(bug?.priority)}
-</span>
+              <span
+                className={`bdChip bdPriority bdPriority--${String(
+                  bug?.priority || ""
+                )
+                  .toLowerCase()
+                  .replace(/\s+/g, "-")
+                  .replace(/_/g, "-")}`}
+              >
+                {prettyPriority(bug?.priority)}
+              </span>
+
               {bug?._id ? (
                 <span className="bdMono" title={bug._id}>
                   #{String(bug._id).slice(-6)}
@@ -58,10 +80,22 @@ const BugDetailsDrawer = ({
           </div>
 
           <div className="bdHeaderRight">
-            <button className="bdBtn bdBtnDanger" onClick={onDelete}>
+            <button
+              className="bdBtn bdBtnDanger"
+              onClick={(e) => {
+                e.stopPropagation();
+                onDelete?.();
+              }}
+            >
               Delete
             </button>
-            <button className="bdBtn bdBtnGhost" onClick={onClose}>
+            <button
+              className="bdBtn bdBtnGhost"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose?.();
+              }}
+            >
               Close
             </button>
           </div>
@@ -70,7 +104,9 @@ const BugDetailsDrawer = ({
         <div className="bdBody">
           <div className="bdSection">
             <div className="bdSectionTitle">Description</div>
-            <div className="bdText">{bug?.description || "No description provided."}</div>
+            <div className="bdText">
+              {bug?.description || "No description provided."}
+            </div>
           </div>
 
           <div className="bdSection bdGrid2">
@@ -99,7 +135,7 @@ const BugDetailsDrawer = ({
                   <select
                     className="bdSelect"
                     value={bug?.status || "open"}
-                    onChange={(e) => onStatusChange(e.target.value)}
+                    onChange={(e) => onStatusChange?.(e.target.value)}
                   >
                     <option value="open">Open</option>
                     <option value="in-progress">In Progress</option>
@@ -112,10 +148,10 @@ const BugDetailsDrawer = ({
                   <select
                     className="bdSelect"
                     value={bug?.assignedTo?._id || ""}
-                    onChange={(e) => onAssign(e.target.value)}
+                    onChange={(e) => onAssign?.(e.target.value)}
                   >
                     <option value="">Unassigned</option>
-                    {users.map((u) => (
+                    {safeUsers.map((u) => (
                       <option key={u._id} value={u._id}>
                         {u.name} ({u.email})
                       </option>
@@ -132,13 +168,19 @@ const BugDetailsDrawer = ({
               <input
                 className="bdInput"
                 placeholder="Write a comment…"
-                value={commentValue}
-                onChange={(e) => onCommentChange(e.target.value)}
+                value={commentValue || ""}
+                onChange={(e) => onCommentChange?.(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") onAddComment();
+                  if (e.key === "Enter") onAddComment?.();
                 }}
               />
-              <button className="bdBtn bdBtnPrimary" onClick={onAddComment}>
+              <button
+                className="bdBtn bdBtnPrimary"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAddComment?.();
+                }}
+              >
                 Add
               </button>
             </div>
@@ -146,7 +188,8 @@ const BugDetailsDrawer = ({
 
           <div className="bdSection">
             <div className="bdSectionTitle">
-              Comments <span className="bdCount">{bug?.comments?.length || 0}</span>
+              Comments{" "}
+              <span className="bdCount">{bug?.comments?.length || 0}</span>
             </div>
 
             {bug?.comments && bug.comments.length > 0 ? (
